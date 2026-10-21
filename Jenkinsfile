@@ -29,17 +29,17 @@ pipeline {
                 docker rm -f my-app-container || true
 
                 # Tag image with ECR repo path
-                docker tag my-repo:latest 401238232373.dkr.ecr.us-east-1.amazonaws.com/sample/my-repo:latest
+                docker tag my-repo:latest 183004894778.dkr.ecr.us-east-1.amazonaws.com/narasimha/sample-repo:latest
 
                 # Push image to ECR
-                docker push 401238232373.dkr.ecr.us-east-1.amazonaws.com/sample/my-repo:latest
+                docker push 183004894778.dkr.ecr.us-east-1.amazonaws.com/narasimha/sample-repo:latest
 
                 # Pull image back from ECR
-                docker pull 401238232373.dkr.ecr.us-east-1.amazonaws.com/sample/my-repo:latest
+                docker pull 183004894778.dkr.ecr.us-east-1.amazonaws.com/narasimha/sample-repo:latest
 
                 # Run new container
                 docker run -d -p 8080:8080 --name my-tomcat-app-container3 \
-                  401238232373.dkr.ecr.us-east-1.amazonaws.com/sample/my-repo:latest
+                  183004894778.dkr.ecr.us-east-1.amazonaws.com/narasimha/sample-repo:latest
                 '''
             }
         }
